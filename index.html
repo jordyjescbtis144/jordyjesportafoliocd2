@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio - Cultura Digital 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --azul-oscuro: #0a1628;
+    --azul-medio: #0d2750;
+    --azul-principal: #1a4a8a;
+    --azul-claro: #2d6cc4;
+    --azul-acento: #4a9eff;
+    --azul-suave: #7bbfff;
+    --blanco: #ffffff;
+    --hueso: #f5f0e8;
+    --hueso-oscuro: #ede7d9;
+    --negro: #1a1a1a;
+    --gris: #555;
+  }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--hueso);
+    color: var(--negro);
+  }
+
+  /* ===== PORTADA ===== */
+  .portada {
+    background: linear-gradient(160deg, var(--azul-oscuro) 0%, var(--azul-medio) 40%, var(--azul-principal) 75%, var(--azul-claro) 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .portada::before {
+    content: '';
+    position: absolute;
+    top: -120px; left: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: rgba(74, 158, 255, 0.08);
+  }
+
+  .portada::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: rgba(45, 108, 196, 0.12);
+  }
+
+  .portada-contenido {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+  }
+
+  .etiqueta-portafolio {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--azul-suave);
+    margin-bottom: 0.6rem;
+  }
+
+  .titulo-principal {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 10vw, 6.5rem);
+    font-weight: 900;
+    color: var(--blanco);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .especialidad {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    font-weight: 400;
+    color: var(--azul-suave);
+    letter-spacing: 0.08em;
+    margin-bottom: 2.2rem;
+  }
+
+  .linea-decorativa {
+    width: 60px;
+    height: 2px;
+    background: var(--azul-acento);
+    margin: 0 auto 1.4rem;
+    border-radius: 2px;
+  }
+
+  .autor {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.1em;
+    margin-bottom: 2.8rem;
+  }
+
+  .autor span {
+    color: rgba(255,255,255,0.9);
+    font-weight: 500;
+  }
+
+  /* Redes sociales */
+  .redes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+  }
+
+  .red-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50px;
+    padding: 0.5rem 1.2rem;
+    color: var(--blanco);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    transition: background 0.25s, border-color 0.25s;
+  }
+
+  .red-item:hover {
+    background: rgba(255,255,255,0.14);
+    border-color: rgba(255,255,255,0.35);
+  }
+
+  .red-item svg {
+    width: 18px;
+    height: 18px;
+    fill: var(--blanco);
+    flex-shrink: 0;
+  }
+
+  /* ===== SECCIÓN CARDS ===== */
+  .seccion-cards {
+    background: var(--hueso);
+    padding: 4rem 2rem;
+  }
+
+  .seccion-titulo {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .seccion-titulo h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--azul-medio);
+    margin-bottom: 0.4rem;
+  }
+
+  .seccion-titulo p {
+    font-size: 0.9rem;
+    color: var(--gris);
+    font-weight: 300;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: var(--blanco);
+    border-radius: 14px;
+    padding: 1.8rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.11);
+  }
+
+  .card-numero {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    color: var(--azul-claro);
+    text-transform: uppercase;
+  }
+
+  .card-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--negro);
+    line-height: 1.3;
+  }
+
+  .card-desc {
+    font-size: 0.85rem;
+    color: var(--gris);
+    line-height: 1.6;
+    font-weight: 300;
+    flex: 1;
+  }
+
+  .card-img-wrap {
+    background-color: skyblue;
+    width: calc(100% + 3.6rem);
+    margin: -1.8rem -1.8rem 1rem -1.8rem;
+    height: 175px;
+    overflow: hidden;
+    border-radius: 14px 14px 0 0;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  .card-img-wrap svg {
+    display: block;
+    width: 100%;
+    height: 175px;
+    transition: transform 0.4s ease;
+  }
+
+  .card:hover .card-img-wrap svg {
+    transform: scale(1.04);
+  }
+
+  .btn-ver {
+    display: inline-block;
+    margin-top: 0.4rem;
+    padding: 0.55rem 1.3rem;
+    background: var(--azul-medio);
+    color: var(--blanco);
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.2s;
+    align-self: flex-start;
+  }
+
+  .btn-ver:hover {
+    background: var(--azul-claro);
+  }
+
+  /* ===== PIE DE PÁGINA ===== */
+  footer {
+    background: var(--azul-oscuro);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 2rem 1.5rem;
+    font-size: 0.82rem;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+
+  footer strong {
+    color: var(--blanco);
+    font-weight: 500;
+  }
+
+  footer .footer-row {
+    margin: 0.25rem 0;
+  }
+
+  footer .divider {
+    margin: 0 0.6rem;
+    opacity: 0.3;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== PORTADA ===== -->
+<section class="portada">
+  <div class="portada-contenido">
+
+    <p class="etiqueta-portafolio">Portafolio</p>
+
+    <h1 class="titulo-principal">Cultura<br>Digital 2</h1>
+
+    <p class="especialidad">Inteligencia Artificial</p>
+
+    <div class="linea-decorativa"></div>
+
+    <p class="autor">by <span>Jordy Jes</span></p>
+
+    <div class="redes">
+      <!-- Facebook -->
+      <a target="_blank" href="https://www.facebook.com/jordyjes.dev" class="red-item">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 12.073C24 5.406 18.627 0 12 0S0 5.406 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.269h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+        </svg>
+        Facebook
+      </a>
+
+      <!-- Instagram -->
+      <a target="_blank" href="https://www.instagram.com/jordy.jes" class="red-item" >    
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.975.975 1.246 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.975.975-2.242 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.975-.975-1.246-2.242-1.308-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608C4.516 2.497 5.783 2.226 7.149 2.163 8.415 2.105 8.795 2.163 12 2.163zm0-2.163C8.741 0 8.333.014 7.053.072 5.773.131 4.548.425 3.465 1.508 2.381 2.592 2.088 3.817 2.028 5.097 1.97 6.377 1.956 6.785 1.956 12c0 5.215.014 5.623.072 6.903.06 1.28.353 2.505 1.437 3.588 1.083 1.084 2.308 1.377 3.588 1.437 1.28.058 1.688.072 6.947.072s5.667-.014 6.947-.072c1.28-.06 2.505-.353 3.588-1.437 1.084-1.083 1.377-2.308 1.437-3.588.058-1.28.072-1.688.072-6.903 0-5.215-.014-5.623-.072-6.903-.06-1.28-.353-2.505-1.437-3.588C19.505.425 18.28.131 17 .072 15.667.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+        </svg>
+        Instagram
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== SECCIÓN TAREAS ===== -->
+<section class="seccion-cards">
+  <div class="seccion-titulo">
+    <h2>Mis Tareas</h2>
+    <p>Actividades desarrolladas a lo largo del semestre</p>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- TAREA 01: Introducción a la IA — cerebro con nodos -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="imagenes/tim.jpg" width="100%" height="">
+      </div>
+      <span class="card-numero">Tarea 01</span>
+      <h3 class="card-titulo">El padre del internet</h3>
+      <p class="card-desc">Tim Berners Lee es considerado el padre del internet, creador de la WWW.</p>
+      <a href="tarea1.html" class="btn-ver">Ver tarea</a>
+    </div>
+
+    <!-- TAREA 02: Ética — balanza de justicia -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <img src="imagenes/lenguajes.jpg" width="100%" height="">
+      </div>
+      <span class="card-numero">Tarea 02</span>
+      <h3 class="card-titulo">Lengujes de diseño y programación</h3>
+      <p class="card-desc">Existen diferentes lenguajes, cada uno con un enfoque especifico, existen lenguajes de diseño y maquetacion y lenguajes de programación.</p>
+      <a href="tarea2.html" class="btn-ver">Ver tarea</a>
+    </div>
+
+    <!-- TAREA 03: Programación — pantalla de código -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <svg viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg" width="100%" height="175">
+          <rect width="400" height="175" fill="#0a1628"/>
+          <!-- ventana de editor -->
+          <rect x="40" y="20" width="320" height="135" rx="8" fill="#0d2750" stroke="#1a4a8a" stroke-width="1.5"/>
+          <!-- barra de título -->
+          <rect x="40" y="20" width="320" height="24" rx="8" fill="#1a4a8a"/>
+          <rect x="40" y="32" width="320" height="12" fill="#1a4a8a"/>
+          <circle cx="60" cy="32" r="5" fill="#e05c5c"/>
+          <circle cx="78" cy="32" r="5" fill="#e0b45c"/>
+          <circle cx="96" cy="32" r="5" fill="#5ce07a"/>
+          <!-- líneas de código -->
+          <rect x="56" y="56" width="18" height="7" rx="2" fill="#7bbfff" opacity="0.8"/>
+          <rect x="82" y="56" width="55" height="7" rx="2" fill="#4a9eff" opacity="0.6"/>
+          <rect x="145" y="56" width="30" height="7" rx="2" fill="#fff" opacity="0.15"/>
+
+          <rect x="56" y="72" width="25" height="7" rx="2" fill="#5ce07a" opacity="0.7"/>
+          <rect x="90" y="72" width="40" height="7" rx="2" fill="#fff" opacity="0.15"/>
+          <rect x="140" y="72" width="20" height="7" rx="2" fill="#4a9eff" opacity="0.5"/>
+
+          <rect x="70" y="88" width="60" height="7" rx="2" fill="#7bbfff" opacity="0.5"/>
+          <rect x="140" y="88" width="35" height="7" rx="2" fill="#e0b45c" opacity="0.6"/>
+
+          <rect x="70" y="104" width="45" height="7" rx="2" fill="#4a9eff" opacity="0.6"/>
+          <rect x="125" y="104" width="25" height="7" rx="2" fill="#5ce07a" opacity="0.5"/>
+          <rect x="160" y="104" width="50" height="7" rx="2" fill="#fff" opacity="0.1"/>
+
+          <rect x="56" y="120" width="18" height="7" rx="2" fill="#7bbfff" opacity="0.8"/>
+          <rect x="82" y="120" width="80" height="7" rx="2" fill="#fff" opacity="0.08"/>
+
+          <!-- cursor parpadeante -->
+          <rect x="168" y="120" width="3" height="10" rx="1" fill="#4a9eff" opacity="0.9"/>
+          <text x="200" y="168" font-size="10" fill="#7bbfff" opacity="0.5" text-anchor="middle" font-family="monospace">PROGRAMACIÓN CON IA</text>
+        </svg>
+      </div>
+      <span class="card-numero">Tarea 03</span>
+      <h3 class="card-titulo">Programación con IA</h3>
+      <p class="card-desc">Aplicación de modelos de lenguaje y herramientas de IA para la automatización y apoyo en proyectos de código.</p>
+      <a href="#" class="btn-ver">Ver tarea</a>
+    </div>
+
+    <!-- TAREA 04: Creación de Contenido — multimedia -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <svg viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg" width="100%" height="175">
+          <rect width="400" height="175" fill="#0d1f3c"/>
+          <!-- imagen -->
+          <rect x="30" y="25" width="110" height="80" rx="8" fill="#1a4a8a" stroke="#2d6cc4" stroke-width="1.5"/>
+          <circle cx="70" cy="55" r="14" fill="#2d6cc4" opacity="0.6"/>
+          <polygon points="55,90 85,60 110,90" fill="#4a9eff" opacity="0.4"/>
+          <polygon points="80,90 100,70 130,90" fill="#2d6cc4" opacity="0.5"/>
+          <!-- video -->
+          <rect x="155" y="25" width="110" height="80" rx="8" fill="#0f2d5a" stroke="#2d6cc4" stroke-width="1.5"/>
+          <circle cx="210" cy="65" r="22" fill="#1a4a8a"/>
+          <polygon points="202,54 202,76 226,65" fill="#4a9eff" opacity="0.9"/>
+          <!-- texto/doc -->
+          <rect x="280" y="25" width="90" height="80" rx="8" fill="#1a4a8a" stroke="#2d6cc4" stroke-width="1.5"/>
+          <rect x="292" y="42" width="66" height="5" rx="2" fill="#7bbfff" opacity="0.7"/>
+          <rect x="292" y="54" width="55" height="5" rx="2" fill="#fff" opacity="0.3"/>
+          <rect x="292" y="66" width="60" height="5" rx="2" fill="#fff" opacity="0.3"/>
+          <rect x="292" y="78" width="40" height="5" rx="2" fill="#4a9eff" opacity="0.5"/>
+          <!-- estrella IA generativa -->
+          <text x="200" y="140" font-size="26" text-anchor="middle" fill="#4a9eff" opacity="0.8" font-family="sans-serif">✦</text>
+          <text x="200" y="165" font-size="10" fill="#7bbfff" opacity="0.5" text-anchor="middle" font-family="sans-serif">CREACIÓN GENERATIVA</text>
+        </svg>
+      </div>
+      <span class="card-numero">Tarea 04</span>
+      <h3 class="card-titulo">Creación de Contenido</h3>
+      <p class="card-desc">Uso de herramientas generativas para la producción de imágenes, textos y multimedia con asistencia de IA.</p>
+      <a href="#" class="btn-ver">Ver tarea</a>
+    </div>
+
+    <!-- TAREA 05: Análisis de Datos — gráficas -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <svg viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg" width="100%" height="175">
+          <rect width="400" height="175" fill="#0a1628"/>
+          <!-- ejes -->
+          <line x1="55" y1="20" x2="55" y2="138" stroke="#2d6cc4" stroke-width="1.5"/>
+          <line x1="55" y1="138" x2="365" y2="138" stroke="#2d6cc4" stroke-width="1.5"/>
+          <!-- barras -->
+          <rect x="75" y="95" width="35" height="43" rx="3" fill="#1a4a8a"/>
+          <rect x="130" y="70" width="35" height="68" rx="3" fill="#2d6cc4"/>
+          <rect x="185" y="50" width="35" height="88" rx="3" fill="#4a9eff" opacity="0.8"/>
+          <rect x="240" y="35" width="35" height="103" rx="3" fill="#4a9eff"/>
+          <rect x="295" y="55" width="35" height="83" rx="3" fill="#2d6cc4" opacity="0.9"/>
+          <!-- línea de tendencia -->
+          <polyline points="92,90 147,65 202,45 257,30 312,50" stroke="#7bbfff" stroke-width="2" fill="none" stroke-dasharray="5,3"/>
+          <!-- puntos -->
+          <circle cx="92" cy="90" r="4" fill="#7bbfff"/>
+          <circle cx="147" cy="65" r="4" fill="#7bbfff"/>
+          <circle cx="202" cy="45" r="4" fill="#7bbfff"/>
+          <circle cx="257" cy="30" r="4" fill="#fff" opacity="0.9"/>
+          <circle cx="312" cy="50" r="4" fill="#7bbfff"/>
+          <!-- líneas guía horizontales -->
+          <line x1="55" y1="100" x2="365" y2="100" stroke="#1a4a8a" stroke-width="0.8" stroke-dasharray="4,4"/>
+          <line x1="55" y1="65" x2="365" y2="65" stroke="#1a4a8a" stroke-width="0.8" stroke-dasharray="4,4"/>
+          <line x1="55" y1="35" x2="365" y2="35" stroke="#1a4a8a" stroke-width="0.8" stroke-dasharray="4,4"/>
+          <text x="200" y="165" font-size="10" fill="#7bbfff" opacity="0.5" text-anchor="middle" font-family="sans-serif">ANÁLISIS Y VISUALIZACIÓN DE DATOS</text>
+        </svg>
+      </div>
+      <span class="card-numero">Tarea 05</span>
+      <h3 class="card-titulo">Análisis de Datos</h3>
+      <p class="card-desc">Interpretación y visualización de datos utilizando plataformas inteligentes y modelos predictivos.</p>
+      <a href="#" class="btn-ver">Ver tarea</a>
+    </div>
+
+    <!-- TAREA 06: Proyecto Final — cohete / lanzamiento -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <svg viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg" width="100%" height="175">
+          <rect width="400" height="175" fill="#08132a"/>
+          <!-- estrellas de fondo -->
+          <circle cx="50" cy="30" r="1.5" fill="#fff" opacity="0.5"/>
+          <circle cx="120" cy="15" r="1" fill="#fff" opacity="0.4"/>
+          <circle cx="310" cy="25" r="1.5" fill="#fff" opacity="0.5"/>
+          <circle cx="370" cy="50" r="1" fill="#fff" opacity="0.4"/>
+          <circle cx="80" cy="70" r="1" fill="#fff" opacity="0.3"/>
+          <circle cx="340" cy="80" r="1.5" fill="#fff" opacity="0.4"/>
+          <circle cx="30" cy="110" r="1" fill="#fff" opacity="0.3"/>
+          <circle cx="380" cy="130" r="1" fill="#fff" opacity="0.4"/>
+          <!-- cohete -->
+          <g transform="translate(200,88) rotate(-45)">
+            <!-- cuerpo -->
+            <ellipse cx="0" cy="0" rx="14" ry="36" fill="#2d6cc4"/>
+            <!-- punta -->
+            <ellipse cx="0" cy="-36" rx="14" ry="18" fill="#4a9eff"/>
+            <!-- ventana -->
+            <circle cx="0" cy="-5" r="8" fill="#0a1628" stroke="#7bbfff" stroke-width="1.5"/>
+            <circle cx="0" cy="-5" r="4" fill="#4a9eff" opacity="0.7"/>
+            <!-- aletas -->
+            <polygon points="-14,22 -28,42 -14,36" fill="#1a4a8a"/>
+            <polygon points="14,22 28,42 14,36" fill="#1a4a8a"/>
+            <!-- fuego -->
+            <ellipse cx="0" cy="44" rx="8" ry="14" fill="#4a9eff" opacity="0.6"/>
+            <ellipse cx="0" cy="44" rx="4" ry="8" fill="#7bbfff" opacity="0.8"/>
+          </g>
+          <!-- rastro del cohete -->
+          <line x1="230" y1="58" x2="320" y2="148" stroke="#4a9eff" stroke-width="1.5" opacity="0.25" stroke-dasharray="6,4"/>
+          <text x="200" y="165" font-size="10" fill="#7bbfff" opacity="0.5" text-anchor="middle" font-family="sans-serif">PROYECTO FINAL INTEGRADOR</text>
+        </svg>
+      </div>
+      <span class="card-numero">Tarea 06</span>
+      <h3 class="card-titulo">Proyecto Final</h3>
+      <p class="card-desc">Integración de todos los conocimientos adquiridos en la construcción de un proyecto digital con enfoque en IA.</p>
+      <a href="#" class="btn-ver">Ver tarea</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== PIE DE PÁGINA ===== -->
+<footer>
+  <div class="footer-row">
+    <strong>Centro de Bachillerato Tecnológico Industrial y de Servicios 144</strong>
+  </div>
+  <div class="footer-row">
+    Especialidad: <strong>Inteligencia Artificial</strong>
+    <span class="divider">|</span>
+    Alumno: <strong>Jordy Chirino Balcazar</strong>
+  </div>
+  <div class="footer-row" style="margin-top:0.6rem; font-size:0.72rem; opacity:0.4;">
+    Cultura Digital 2 &mdash; &copy; 2025
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lenguajes de Diseño y Programación</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --azul-oscuro: #0a1628;
+    --azul-medio: #0d2750;
+    --azul-principal: #1a4a8a;
+    --azul-claro: #2d6cc4;
+    --azul-acento: #4a9eff;
+    --azul-suave: #7bbfff;
+    --blanco: #ffffff;
+    --hueso: #f5f0e8;
+    --negro: #1a1a1a;
+    --gris: #555;
+    --gris-claro: #888;
+    --code-bg: #0f1923;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', sans-serif; background: var(--hueso); color: var(--negro); }
+
+  /* ===== BTN VOLVER ===== */
+  .btn-volver {
+    position: fixed; top: 1.2rem; left: 1.2rem; z-index: 100;
+    display: flex; align-items: center; gap: 0.5rem;
+    background: rgba(10,22,40,0.8); backdrop-filter: blur(8px);
+    border: 1px solid rgba(74,158,255,0.25); color: var(--blanco);
+    text-decoration: none; padding: 0.5rem 1.1rem 0.5rem 0.8rem;
+    border-radius: 50px; font-size: 0.82rem; font-weight: 500;
+    letter-spacing: 0.03em; transition: background 0.2s, transform 0.15s;
+  }
+  .btn-volver:hover { background: rgba(26,74,138,0.85); transform: translateX(-3px); }
+  .btn-volver svg { width:16px; height:16px; fill:none; stroke:var(--azul-acento); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* ===== HERO — diseño horizontal con patrón de código ===== */
+  .hero {
+    background: var(--azul-oscuro);
+    min-height: 68vh;
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  /* fondo: líneas de código flotantes */
+  .hero-code-bg {
+    position: absolute; inset: 0; overflow: hidden; z-index: 1;
+    opacity: 0.07;
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    color: var(--azul-acento);
+    line-height: 1.9;
+    padding: 1rem 2rem;
+    white-space: pre;
+    pointer-events: none;
+  }
+
+  /* franja diagonal de acento */
+  .hero-stripe {
+    position: absolute;
+    bottom: -40px; right: -60px;
+    width: 520px; height: 520px;
+    background: linear-gradient(135deg, rgba(26,74,138,0.35), rgba(74,158,255,0.08));
+    border-radius: 50%;
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    width: 100%;
+    padding: 6rem 3rem 3.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .hero-tag {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.35em;
+    text-transform: uppercase; color: var(--azul-acento);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .hero-tag::before { content:''; width:28px; height:1.5px; background:var(--azul-acento); }
+
+  .hero-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 900; color: var(--blanco);
+    line-height: 1.05; letter-spacing: -0.02em;
+  }
+  .hero-titulo span { color: var(--azul-acento); }
+
+  .hero-subtitulo {
+    font-size: 1rem; font-weight: 300;
+    color: var(--azul-suave); max-width: 540px; line-height: 1.6;
+  }
+
+  /* tabs de categorías en el hero */
+  .hero-tabs {
+    display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.5rem;
+  }
+  .hero-tab {
+    padding: 0.45rem 1.1rem;
+    border-radius: 50px; font-size: 0.8rem; font-weight: 500;
+    cursor: pointer; border: 1px solid transparent;
+    transition: all 0.2s; text-decoration: none;
+    letter-spacing: 0.03em;
+  }
+  .hero-tab.web   { background: rgba(74,158,255,0.12); color: #7bbfff; border-color: rgba(74,158,255,0.25); }
+  .hero-tab.desk  { background: rgba(46,184,122,0.12); color: #5ce0a8; border-color: rgba(46,184,122,0.25); }
+  .hero-tab.design{ background: rgba(224,91,180,0.12); color: #f09ee0; border-color: rgba(224,91,180,0.25); }
+  .hero-tab:hover { opacity: 0.8; transform: translateY(-1px); }
+
+  /* franja inferior del hero */
+  .hero-bar {
+    background: rgba(255,255,255,0.04);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 1rem 4rem;
+    display: flex; gap: 2.5rem; flex-wrap: wrap;
+    position: relative; z-index: 2;
+  }
+  .hero-stat { display: flex; flex-direction: column; gap: 2px; }
+  .hero-stat-num { font-size: 1.4rem; font-weight: 600; color: var(--blanco); }
+  .hero-stat-lbl { font-size: 0.72rem; color: var(--azul-suave); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ===== NAV STICKY ===== */
+  .nav-sticky {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(13,39,80,0.97); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(74,158,255,0.12);
+    padding: 0 2rem;
+    display: flex; gap: 0; overflow-x: auto;
+  }
+  .nav-sticky a {
+    padding: 1rem 1.3rem; font-size: 0.83rem; font-weight: 500;
+    color: rgba(255,255,255,0.5); text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s; white-space: nowrap;
+  }
+  .nav-sticky a:hover { color: var(--blanco); border-color: var(--azul-acento); }
+
+  /* ===== CONTENIDO ===== */
+  .contenido { max-width: 960px; margin: 0 auto; padding: 3.5rem 2rem 5rem; }
+
+  /* cabecera de sección */
+  .seccion-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2rem; padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+  .seccion-badge {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .seccion-badge.web    { background: rgba(74,158,255,0.12); }
+  .seccion-badge.desk   { background: rgba(46,184,122,0.12); }
+  .seccion-badge.design { background: rgba(224,91,180,0.12); }
+  .seccion-badge svg { width:22px; height:22px; }
+
+  .seccion-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700; color: var(--azul-medio);
+  }
+  .seccion-header p { font-size: 0.85rem; color: var(--gris-claro); font-weight: 300; margin-top: 2px; }
+
+  /* grid de lenguajes */
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.4rem;
+    margin-bottom: 3.5rem;
+  }
+
+  /* card de lenguaje */
+  .lang-card {
+    background: var(--blanco);
+    border-radius: 16px;
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform 0.22s, box-shadow 0.22s;
+  }
+  .lang-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+  /* imagen / logo superior */
+  .lang-img {
+    height: 130px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    flex-shrink: 0;
+  }
+  .lang-img svg { width: 100%; height: 100%; display: block; }
+
+  /* cuerpo de la card */
+  .lang-body { padding: 1.2rem 1.3rem; display: flex; flex-direction: column; flex: 1; gap: 0.7rem; }
+
+  .lang-meta { display: flex; align-items: center; gap: 0.5rem; }
+  .lang-nombre { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--negro); }
+  .lang-badge {
+    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.2rem 0.6rem;
+    border-radius: 50px;
+  }
+  .lang-desc { font-size: 0.83rem; color: var(--gris); line-height: 1.6; font-weight: 300; flex: 1; }
+
+  /* bloque de código */
+  .lang-code {
+    background: var(--code-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 0.3rem;
+  }
+  .lang-code-bar {
+    background: rgba(255,255,255,0.05);
+    padding: 0.45rem 0.9rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .lang-code-bar span { font-size: 0.68rem; color: rgba(255,255,255,0.3); font-family: 'Fira Code', monospace; }
+  .dot { width:8px; height:8px; border-radius:50%; }
+  .dot.r { background:#e05c5c; } .dot.y { background:#e0b45c; } .dot.g { background:#5ce07a; }
+
+  .lang-code pre {
+    padding: 0.8rem 1rem;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.73rem;
+    line-height: 1.7;
+    color: #abb2bf;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  /* colores de sintaxis */
+  .kw  { color: #c678dd; } /* keyword */
+  .fn  { color: #61afef; } /* function */
+  .st  { color: #98c379; } /* string */
+  .cm  { color: #5c6370; font-style: italic; } /* comment */
+  .nm  { color: #e5c07b; } /* number/tag */
+  .at  { color: #d19a66; } /* attribute */
+  .pu  { color: #abb2bf; } /* punctuation */
+  .tx  { color: #e06c75; } /* tag/selector */
+
+  /* etiquetas de uso */
+  .lang-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .lang-tag {
+    font-size: 0.68rem; padding: 0.18rem 0.6rem;
+    background: var(--hueso); color: var(--gris);
+    border-radius: 50px; border: 1px solid rgba(0,0,0,0.08);
+    font-weight: 400;
+  }
+
+  /* separador entre secciones */
+  .sep { height: 1px; background: linear-gradient(to right, transparent, rgba(0,0,0,0.1), transparent); margin: 1rem 0 3rem; }
+
+  /* footer */
+  footer {
+    background: var(--azul-oscuro); color: rgba(255,255,255,0.6);
+    text-align: center; padding: 2rem 1.5rem;
+    font-size: 0.82rem; font-weight: 300; letter-spacing: 0.04em;
+  }
+  footer strong { color: var(--blanco); font-weight: 500; }
+  footer .footer-row { margin: 0.25rem 0; }
+  footer .divider { margin: 0 0.6rem; opacity: 0.3; }
+
+  @media (max-width: 640px) {
+    .hero-content { padding: 5rem 1.5rem 2.5rem; }
+    .hero-bar { padding: 1rem 1.5rem; gap: 1.5rem; }
+    .contenido { padding: 2.5rem 1rem 4rem; }
+    .nav-sticky { padding: 0 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- BTN VOLVER -->
+<a href="index.html" class="btn-volver">
+  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+  Volver al portafolio
+</a>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-code-bg">const web = new WorldWideWeb();
+html.render() → CSS.style() → JS.execute()
+&lt;div class="future"&gt; ... &lt;/div&gt;
+function design(idea) { return code(idea); }
+SELECT * FROM knowledge WHERE topic = 'programming';
+.container { display: flex; gap: 1rem; }
+print("Hola, Mundo Digital")
+int main() { return creativity(); }
+@mixin responsive($bp) { @media ... }
+&lt;html&gt;&lt;body&gt;&lt;h1&gt;Cultura Digital&lt;/h1&gt;
+const ai = require('future'); ai.learn();
+body { font-family: sans-serif; color: #fff; }</div>
+  <div class="hero-stripe"></div>
+
+  <div style="width:100%; display:flex; flex-direction:column;">
+    <div class="hero-content">
+      <p class="hero-tag">Cultura Digital 2 &nbsp;·&nbsp; Tarea</p>
+      <h1 class="hero-titulo">Lenguajes de<br><span>Diseño y Programación</span></h1>
+      <p class="hero-subtitulo">Explora los principales lenguajes que dan vida a la web, las aplicaciones de escritorio y el diseño visual digital.</p>
+      <div class="hero-tabs">
+        <a href="#web" class="hero-tab web">🌐 Desarrollo Web</a>
+        <a href="#escritorio" class="hero-tab desk">🖥 Escritorio</a>
+        <a href="#diseno" class="hero-tab design">🎨 Diseño y Maquetación</a>
+      </div>
+    </div>
+    <div class="hero-bar">
+      <div class="hero-stat"><span class="hero-stat-num">10+</span><span class="hero-stat-lbl">Lenguajes</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">3</span><span class="hero-stat-lbl">Categorías</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">∞</span><span class="hero-stat-lbl">Posibilidades</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV STICKY -->
+<nav class="nav-sticky">
+  <a href="#web">Desarrollo Web</a>
+  <a href="#escritorio">Escritorio</a>
+  <a href="#diseno">Diseño y Maquetación</a>
+</nav>
+
+<!-- ===== CONTENIDO ===== -->
+<main class="contenido">
+
+  <!-- ══════════════════════════════════════
+       SECCIÓN 1: DESARROLLO WEB
+  ══════════════════════════════════════ -->
+  <section id="web">
+    <div class="seccion-header">
+      <div class="seccion-badge web">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4a9eff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <div>
+        <h2>Desarrollo Web</h2>
+        <p>Los lenguajes que construyen todo lo que ves y usas en Internet</p>
+      </div>
+    </div>
+
+    <div class="lang-grid">
+
+      <!-- HTML -->
+      <div class="lang-card">
+        <div class="lang-img">
+          <svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="130" fill="#1b1b1b"/>
+            <rect width="400" height="130" fill="url(#html-grad)"/>
+            <defs>
+              <linearGradient id="html-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e34c26" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#f06529" stop-opacity="0.05"/>
+              </linearGradient>
+            </defs>
+            <!-- logo HTML5 simplificado -->
+            <polygon points="120,15 130,105 200,125 270,105 280,15" fill="#e34c26" opacity="0.9"/>
+            <polygon points="200,18 200,118 263,99 272,18" fill="#f06529" opacity="0.9"/>
+            <polygon points="135,30 145,88 200,103 200,88 163,78 160,55 200,55 200,30" fill="white" opacity="0.95"/>
+            <polygon points="200,30 200,55 237,55 234,78 200,88 200,103 254,88 265,30" fill="white" opacity="0.75"/>
+            <text x="310" y="60" font-size="28" font-weight="900" fill="#e34c26" opacity="0.6" font-family="sans-serif">HTML</text>
+            <text x="310" y="85" font-size="13" fill="rgba(255,255,255,0.3)" font-family="sans-serif">v5</text>
+          </svg>
+        </div>
+        <div class="lang-body">
+          <div class="lang-meta">
+            <span class="lang-nombre">HTML 5</span>
+            <span class="lang-badge" style="background:#fff0ee;color:#e34c26;">Estructura</span>
+          </div>
+          <p class="lang-desc">El lenguaje de marcado estándar para crear páginas web. Define la estructura y el contenido mediante etiquetas. Es el esqueleto de cualquier sitio en Internet.</p>
+          <div class="lang-code">
+            <div class="lang-code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>index.html</span></div>
+            <pre><span class="cm">&lt;!-- Estructura básica HTML5 --&gt;</span>
+<span class="nm">&lt;!DOCTYPE html&gt;</span>
+<span class="tx">&lt;html</span> <span class="at">lang</span>=<span class="st">"es"</span><span class="tx">&gt;</span>
+  <span class="tx">&lt;head&gt;</span>
+    <span class="tx">&lt;title&gt;</span>Mi página<span class="tx">&lt;/title&gt;</span>
+  <span class="tx">&lt;/head&gt;</span>
+  <span class="tx">&lt;body&gt;</span>
+    <span class="tx">&lt;h1&gt;</span>Hola, Mundo<span class="tx">&lt;/h1&gt;</span>
+    <span class="tx">&lt;p&gt;</span>Cultura Digital 2<span class="tx">&lt;/p&gt;</span>
+  <span class="tx">&lt;/body&gt;</span>
+<span class="tx">&lt;/html&gt;</span></pre>
+          </div>
+          <div class="lang-tags">
+            <span class="lang-tag">Front-end</span><span class="lang-tag">Estático</span><span class="lang-tag">W3C</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CSS -->
+      <div class="lang-card">
+        <div class="lang-img">
+          <svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="130" fill="#1a1a2e"/>
+            <rect width="400" height="130" fill="url(#css-grad)"/>
+            <defs>
+              <linearGradient id="css-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#264de4" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#2965f1" stop-opacity="0.05"/>
+              </linearGradient>
+            </defs>
+            <polygon points="120,15 130,105 200,125 270,105 280,15" fill="#264de4" opacity="0.9"/>
+            <polygon points="200,18 200,118 263,99 272,18" fill="#2965f1" opacity="0.9"/>
+            <polygon points="135,30 145,88 200,103 200,88 163,78 160,55 200,55 200,30" fill="white" opacity="0.95"/>
+            <polygon points="200,30 200,55 237,55 234,78 200,88 200,103 254,88 265,30" fill="white" opacity="0.75"/>
+            <text x="310" y="60" font-size="28" font-weight="900" fill="#264de4" opacity="0.6" font-family="sans-serif">CSS</text>
+            <text x="310" y="85" font-size="13" fill="rgba(255,255,255,0.3)" font-family="sans-serif">v3</text>
+          </svg>
+        </div>
+        <div class="lang-body">
+          <div class="lang-meta">
+            <span class="lang-nombre">CSS 3</span>
+            <span class="lang-badge" style="background:#eef0ff;color:#264de4;">Estilos</span>
+          </div>
+          <p class="lang-desc">Hojas de Estilo en Cascada. Controla la presentación visual de las páginas web: colores, tipografía, espaciado, animaciones y diseño responsivo.</p>
+          <div class="lang-code">
+            <div class="lang-code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>estilos.css</span></div>
+            <pre><span class="cm">/* Variables y estilos base */</span>
+<span class="tx">:root</span> {
+  <span class="at">--color-primario</span>: <span class="st">#264de4</span>;
+  <span class="at">--fuente</span>: <span class="st">'Outfit'</span>, sans-serif;
+}
+<span class="tx">.tarjeta</span> {
+  <span class="at">display</span>: <span class="kw">flex</span>;
+  <span class="at">border-radius</span>: <span class="nm">12px</span>;
+  <span class="at">background</span>: <span class="fn">var</span>(<span class="at">--color-primario</span>);
+  <span class="at">transition</span>: <span class="nm">0.3s</span> ease;
+}</pre>
+          </div>
+          <div class="lang-tags">
+            <span class="lang-tag">Front-end</span><span class="lang-tag">Responsive</span><span class="lang-tag">Animaciones</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- JavaScript -->
+      <div class="lang-card">
+        <div class="lang-img">
+          <svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="130" fill="#1a1700"/>
+            <rect width="400" height="130" fill="url(#js-grad)"/>
+            <defs>
+              <linearGradient id="js-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f7df1e" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#f7df1e" stop-opacity="0.03"/>
+              </linearGradient>
+            </defs>
+            <!-- logo JS -->
+            <rect x="100" y="15" width="110" height="110" rx="6" fill="#f7df1e" opacity="0.9"/>
+            <text x="140" y="110" font-size="72" font-weight="900" fill="#1a1700" font-family="sans-serif" opacity="0.9">JS</text>
+            <text x="260" y="60" font-size="22" font-weight="900" fill="#f7df1e" opacity="0.5" font-family="sans-serif">JavaScript</text>
+            <text x="260" y="85" font-size="12" fill="rgba(255,255,255,0.25)" font-family="sans-serif">ES2024</text>
+          </svg>
+        </div>
+        <div class="lang-body">
+          <div class="lang-meta">
+            <span class="lang-nombre">JavaScript</span>
+            <span class="lang-badge" style="background:#fffde7;color:#b8a200;">Interactividad</span>
+          </div>
+          <p class="lang-desc">El lenguaje de programación de la web. Da vida e interactividad a las páginas. Hoy también corre en servidores (Node.js) y es base de frameworks como React y Vue.</p>
+          <div class="lang-code">
+            <div class="lang-code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>app.js</span></div>
+            <pre><span class="cm">// Función con arrow y destructuring</span>
+<span class="kw">const</span> <span class="fn">saludar</span> = (<span class="at">nombre</span>) =&gt; {
+  <span class="kw">const</span> hora = <span class="kw">new</span> <span class="fn">Date</span>().getHours();
+  <span class="kw">const</span> turno = hora &lt; <span class="nm">12</span>
+    ? <span class="st">"Buenos días"</span>
+    : <span class="st">"Buenas tardes"</span>;
+  <span class="kw">return</span> <span class="st">`${turno}, ${nombre}!`</span>;
+};
+<span class="fn">console</span>.log(<span class="fn">saludar</span>(<span class="st">"Jordy"</span>));</pre>
+          </div>
+          <div class="lang-tags">
+            <span class="lang-tag">Front-end</span><span class="lang-tag">Back-end</span><span class="lang-tag">Node.js</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHP -->
+      <div class="lang-card">
+        <div class="lang-img">
+          <svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="130" fill="#160b2c"/>
+            <rect width="400" height="130" fill="url(#php-grad)"/>
+            <defs>
+              <linearGradient id="php-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#8892bf" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#4f5b93" stop-opacity="0.05"/>
+              </linearGradient>
+            </defs>
+            <!-- elipse PHP -->
+            <ellipse cx="200" cy="65" rx="130" ry="42" fill="#8892bf" opacity="0.15"/>
+            <ellipse cx="200" cy="65" rx="130" ry="42" fill="none" stroke="#8892bf" stroke-width="2" opacity="0.5"/>
+            <text x="200" y="78" font-size="44" font-weight="900" fill="#8892bf" text-anchor="middle" font-family="sans-serif" opacity="0.9">PHP</text>
+            <text x="200" y="105" font-size="11" fill="rgba(255,255,255,0.25)" text-anchor="middle" font-family="sans-serif">Hypertext Preprocessor</text>
+          </svg>
+        </div>
+        <div class="lang-body">
+          <div class="lang-meta">
+            <span class="lang-nombre">PHP</span>
+            <span class="lang-badge" style="background:#f0f0ff;color:#4f5b93;">Back-end</span>
+          </div>
+          <p class="lang-desc">Lenguaje de servidor ampliamente usado para construir sitios dinámicos. Es la base de WordPress, Laravel y millones de sitios web activos en todo el mundo.</p>
+          <div class="lang-code">
+            <div class="lang-code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>index.php</span></div>
+            <pre><span class="cm">&lt;?php</span>
+<span class="cm">// Clase de ejemplo en PHP 8</span>
+<span class="kw">class</span> <span class="fn">Alumno</span> {
+  <span class="kw">public function</span> <span class="fn">__construct</span>(
+    <span class="kw">private</span> <span class="at">string</span> <span class="nm">$nombre</span>,
+    <span class="kw">private</span> <span class="at">int</span>    <span class="nm">$grado</span>
+  ) {}
+  <span class="kw">public function</span> <span class="fn">presentar</span>(): <span class="at">string</span> {
+    <span class="kw">return</span> <span class="st">"Soy {$this-&gt;nombre}"</span>;
+  }
+}</pre>
+          </div>
+          <div class="lang-tags">
+            <span class="lang-tag">Back-end</span><span class="lang-tag">Servidor</span><span class="lang-tag">WordPress</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Python Web -->
+      <div class="lang-card">
+        <div class="lang-img">
+          <svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="130" fill="#0d1117"/>
+            <rect width="400" height="130" fill="url(#py-grad)"/>
+            <defs>
+              <linearGradient id="py-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3776ab" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#ffd43b" stop-opacity="0.1"/>
+              </linearGradient>
+            </defs>
+            <!-- logo Python simplificado: dos serpientes/formas -->
+            <path d="M160 30 Q160 15 175 15 L205 15 Q215 15 215 25 L215 55 Q215 65 205 65 L175 65 Q165 65 165 75 L165 90 L145 90 L145 40 Q145 30 160 30Z" fill="#3776ab" opacity="0.85"/>
+            <circle cx="185" cy="32" r="4" fill="white" opacity="0.7"/>
+            <path d="M240 100 Q240 115 225 115 L195 115 Q185 115 185 105 L185 75 Q185 65 195 65 L225 65 Q235 65 235 55 L235 40 L255 40 L255 90 Q255 100 240 100Z" fill="#ffd43b" opacity="0.85"/>
+            <circle cx="215" cy="98" r="4" fill="#1a1a1a" opacity="0.5"/>
+            <text x="280" y="65" font-size="28" font-weight="900" fill="#3776ab" opacity="0.7" font-family="sans-serif">Python</text>
+          </svg>
+        </div>
+        <div class="lang-body">
+          <div class="lang-meta">
+            <span class="lang-nombre">Python</span>
+            <span class="lang-badge" style="background:#eef5ff;color:#3776ab;">Versátil</span>
+          </div>
+          <p class="lang-desc">Lenguaje de propósito general con sintaxis muy legible. En web se usa con Django y Flask. También es el lenguaje líder en inteligencia artificial y ciencia de datos.</p>
+          <div class="lang-code">
+            <div class="lang-code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>app.py</span></div>
+            <pre><span class="cm"># Servidor web mínimo con Flask</span>
+<span class="kw">from</span> flask <span class="kw">import</span> Flask, jsonify
+
+app = <span class="fn">Flask</span>(__name__)
+
+<span class="at">@app.route</span>(<span class="st">'/hola'</span>)
+<span class="kw">def</span> <span class="fn">hola</span>():
+    <span class="kw">return</span> <span class="fn">jsonify</span>({
+        <span class="st">"mensaje"</span>: <span class="st">"Cultura Digital"</span>,
+        <span class="st">"version"</span>: <span class="nm">2</span>
+    })</pre>
+          </div>
+          <div class="lang-tags">
+            <span class="lang-tag">IA/ML</span><span class="lang-tag">Django</span><span class="lang-tag">Flask</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /lang-grid web -->
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- ══════════════════════════════════════
+       SECCIÓN 2: DESARROLLO DE ESCRITORIO
+  ══════════════════════════════════════ -->
+  <section id="escritorio">
+    <div class="seccion-header">
+      <div class="seccion-badge desk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2eb87a" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <div>
+        <h2>Desarrollo de Escritorio</h2>
+        <p>Lenguajes para crear aplicaciones nativas que corren en tu computadora</p>
+      </div>
+    </div>
+
+    <div class="lang-grid">
+
+      <!-- Java -->
+      <div class="lang-card">
+        <div class="lang-img">
+          <svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="130" fill="#1a0f00"/>
+            <rect width="400" height="130" fill="url(#java-grad)"/>
+            <defs>
+              <linearGradient id="java-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e76f00" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#e76f00" stop-opacity="0.04"/>
+              </linearGradient>
+            </defs>
+            <!-- taza de café Java -->
+            <rect x="155" y="50" width="60" height="55" rx="4" fill="#e76f00" opacity="0.8"/>
+            <path d="M215 65 Q235 65 235 78 Q235 90 215 90" fill="none" stroke="#e76f00" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+            <rect x="145" y="100" width="80" height="8" rx="3" fill="#c45a00" opacity="0.7"/>
+            <!-- vapor -->
+            <path d="M170 45 Q174 35 170 25" fill="none" stroke="#e76f00" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+            <path d="M185 40 Q189 28 185 18" fill="none" stroke="#e76f00" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+            <path d="M200 45 Q204 35 200 25" fill="none" stroke="#e76f00" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+            <text x="260" y="65" font-size="30" font-weight="900" fill="#e76f00" opacity="0.6" font-family="sans-serif">Java</text>
+            <text x="260" y="88" font-size="11" fill="rgba(255,255,255,0.25)" font-family="sans-serif">Write Once, Run Anywhere</text>
+          </svg>
+        </div>
+        <div class="lang-body">
+          <div class="lang-meta">
+            <span class="lang-nombre">Java</span>
+            <span class="lang-badge" style="background:#fff4e5;color:#e76f00;">Multiplataforma</span>
+          </div>
+          <p class="lang-desc">Lenguaje orientado a objetos con el lema "escribe una vez, corre en cualquier parte". Usado en aplicaciones empresariales, Android y sistemas de gran escala.</p>
+          <div class="lang-code">
+            <div class="lang-code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>Main.java</span></div>
+            <pre><span class="cm">// Clase principal en Java</span>
+<span class="kw">public class</span> <span class="fn">Alumno</span> {
+  <span class="kw">private</span> <span class="at">String</span> nombre;
+
+  <span class="kw">public</span> <span class="fn">Alumno</span>(<span class="at">String</span> nombre) {
+    <span class="kw">this</span>.nombre = nombre;
+  }
+  <span class="kw">public static void</span> <span class="fn">main</span>(<span class="at">String</span>[] args) {
+    <span class="fn">Alumno</span> a = <span class="kw">new</span> <span class="fn">Alumno</span>(<span class="st">"Jordy"</span>);
+    System.out.<span class="fn">println</span>(a.nombre);
+  }
+}</pre>
+          </div>
+          <div class="lang-tags">
+            <span class="lang-tag">POO</span><span class="lang-tag">Android</span><span class="lang-tag">Empresarial</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- C# -->
+      <div class="lang-card">
+        <div class="lang-img">
+          <svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="130" fill="#0f0d2e"/>
+            <rect width="400" height="130" fill="url(#cs-grad)"/>
+            <defs>
+              <linearGradient id="cs-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#9b4f96" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#68217a" stop-opacity="0.05"/>
+              </linearGradient>
+            </defs>
+            <!-- logo C# abstracto -->
+            <circle cx="185" cy="65" r="48" fill="none" stroke="#9b4f96" stroke-width="3" opacity="0.5"/>
+            <text x="185" y="52" font-size="32" font-weight="900" fill="white" text-anchor="middle" font-family="sans-serif" opacity="0.85">C</text>
+            <!-- símbolo # -->
+            <line x1="203" y1="42" x2="203" y2="72" stroke="#9b4f96" stroke-width="3"/>
+            <line x1="212" y1="42" x2="212" y2="72" stroke="#9b4f96" stroke-width="3"/>
+            <line x1="198" y1="52" x2="217" y2="52" stroke="#9b4f96" stroke-width="3"/>
+            <line x1="198" y1="62" x2="217" y2="62" stroke="#9b4f96" stroke-width="3"/>
+            <text x="270" y="60" font-size="22" font-weight="900" fill="#9b4f96" opacity="0.6" font-family="sans-serif">C Sharp</text>
+            <text x="270" y="82" font-size="11" fill="rgba(255,255,255,0.25)" font-family="sans-serif">Microsoft · .NET</text>
+          </svg>
+        </div>
+        <div class="lang-body">
+          <div class="lang-meta">
+            <span class="lang-nombre">C#</span>
+            <span class="lang-badge" style="background:#f5eeff;color:#68217a;">Microsoft</span>
+          </div>
+          <p class="lang-desc">Desarrollado por Microsoft, es ideal para aplicaciones Windows, videojuegos con Unity y desarrollo empresarial. Combina potencia con sintaxis moderna y elegante.</p>
+          <div class="lang-code">
+            <div class="lang-code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>Program.cs</span></div>
+            <pre><span class="cm">// C# moderno con record</span>
+<span class="kw">record</span> <span class="fn">Alumno</span>(<span class="at">string</span> Nombre, <span class="at">int</span> Grado);
+
+<span class="kw">var</span> alumno = <span class="kw">new</span> <span class="fn">Alumno</span>(
+  <span class="st">"Jordy"</span>, <span class="nm">2</span>
+);
+Console.<span class="fn">WriteLine</span>(
+  <span class="st">$"Hola {alumno.Nombre}, grado {alumno.Grado}"</span>
+);</pre>
+          </div>
+          <div class="lang-tags">
+            <span class="lang-tag">Unity</span><span class="lang-tag">.NET</span><span class="lang-tag">Windows</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Python Escritorio -->
+      <div class="lang-card">
+        <div class="lang-img">
+          <svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="130" fill="#0d1117"/>
+            <rect width="400" height="130" fill="url(#pyd-grad)"/>
+            <defs>
+              <linearGradient id="pyd-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3776ab" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#ffd43b" stop-opacity="0.12"/>
+              </linearGradient>
+            </defs>
+            <!-- pantalla de aplicación escritorio -->
+            <rect x="90" y="20" width="160" height="100" rx="6" fill="#1e1e2e" stroke="#3776ab" stroke-width="1.5" opacity="0.8"/>
+            <rect x="90" y="20" width="160" height="22" rx="6" fill="#3776ab" opacity="0.6"/>
+            <rect x="90" y="32" width="160" height="10" fill="#3776ab" opacity="0.6"/>
+            <rect x="100" y="55" width="90" height="8" rx="3" fill="#ffd43b" opacity="0.5"/>
+            <rect x="100" y="70" width="130" height="6" rx="3" fill="rgba(255,255,255,0.15)"/>
+            <rect x="100" y="82" width="110" height="6" rx="3" fill="rgba(255,255,255,0.1)"/>
+            <rect x="180" y="100" width="55" height="12" rx="5" fill="#3776ab" opacity="0.7"/>
+            <text x="100" y="34" font-size="9" fill="white" opacity="0.7" font-family="sans-serif">Python App</text>
+            <text x="270" y="60" font-size="22" font-weight="700" fill="#ffd43b" opacity="0.6" font-family="sans-serif">tkinter</text>
+            <text x="270" y="80" font-size="11" fill="rgba(255,255,255,0.25)" font-family="sans-serif">PyQt · CustomTk</text>
+          </svg>
+        </div>
+        <div class="lang-body">
+          <div class="lang-meta">
+            <span class="lang-nombre">Python + Tkinter</span>
+            <span class="lang-badge" style="background:#fffde7;color:#b8a200;">GUI</span>
+          </div>
+          <p class="lang-desc">Python también permite crear interfaces gráficas de escritorio con librerías como Tkinter, PyQt o CustomTkinter. Ideal para herramientas, dashboards y prototipos.</p>
+          <div class="lang-code">
+            <div class="lang-code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>ventana.py</span></div>
+            <pre><span class="kw">import</span> tkinter <span class="kw">as</span> tk
+
+ventana = tk.<span class="fn">Tk</span>()
+ventana.<span class="fn">title</span>(<span class="st">"Cultura Digital 2"</span>)
+ventana.<span class="fn">geometry</span>(<span class="st">"400x300"</span>)
+
+btn = tk.<span class="fn">Button</span>(
+  ventana,
+  text=<span class="st">"¡Hola, Jordy!"</span>,
+  bg=<span class="st">"#3776ab"</span>, fg=<span class="st">"white"</span>
+)
+btn.<span class="fn">pack</span>(pady=<span class="nm">20</span>)
+ventana.<span class="fn">mainloop</span>()</pre>
+          </div>
+          <div class="lang-tags">
+            <span class="lang-tag">GUI</span><span class="lang-tag">Desktop</span><span class="lang-tag">Prototipos</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- C++ -->
+      <div class="lang-card">
+        <div class="lang-img">
+          <svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="130" fill="#0d1520"/>
+            <rect width="400" height="130" fill="url(#cpp-grad)"/>
+            <defs>
+              <linearGradient id="cpp-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#004482" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#659ad2" stop-opacity="0.08"/>
+              </linearGradient>
+            </defs>
+            <text x="120" y="92" font-size="80" font-weight="900" fill="#659ad2" opacity="0.75" font-family="sans-serif">C</text>
+            <!-- ++ -->
+            <rect x="205" y="42" width="18" height="4" rx="2" fill="#004482" opacity="0.9"/>
+            <rect x="212" y="35" width="4" height="18" rx="2" fill="#004482" opacity="0.9"/>
+            <rect x="230" y="42" width="18" height="4" rx="2" fill="#659ad2" opacity="0.8"/>
+            <rect x="237" y="35" width="4" height="18" rx="2" fill="#659ad2" opacity="0.8"/>
+            <text x="200" y="95" font-size="14" fill="rgba(255,255,255,0.2)" font-family="sans-serif">Alto rendimiento</text>
+          </svg>
+        </div>
+        <div class="lang-body">
+          <div class="lang-meta">
+            <span class="lang-nombre">C++</span>
+            <span class="lang-badge" style="background:#eaf2ff;color:#004482;">Alto Rendimiento</span>
+          </div>
+          <p class="lang-desc">Lenguaje de alto rendimiento usado en sistemas operativos, videojuegos de consola, motores 3D y software que requiere control total del hardware. Es la base de muchas tecnologías.</p>
+          <div class="lang-code">
+            <div class="lang-code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>main.cpp</span></div>
+            <pre><span class="cm">// Programa básico en C++</span>
+<span class="tx">#include</span> <span class="st">&lt;iostream&gt;</span>
+<span class="tx">#include</span> <span class="st">&lt;string&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="at">int</span> <span class="fn">main</span>() {
+  <span class="at">string</span> nombre = <span class="st">"Jordy"</span>;
+  <span class="at">int</span> grado = <span class="nm">2</span>;
+  cout &lt;&lt; <span class="st">"Hola "</span> &lt;&lt; nombre
+       &lt;&lt; endl;
+  <span class="kw">return</span> <span class="nm">0</span>;
+}</pre>
+          </div>
+          <div class="lang-tags">
+            <span class="lang-tag">Sistemas</span><span class="lang-tag">Videojuegos</span><span class="lang-tag">Embedded</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /lang-grid escritorio -->
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- ══════════════════════════════════════
+       SECCIÓN 3: DISEÑO Y MAQUETACIÓN
+  ══════════════════════════════════════ -->
+  <section id="diseno">
+    <div class="seccion-header">
+      <div class="seccion-badge design">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#e05bb4" stroke-width="1.8" stroke-linecap="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div>
+        <h2>Diseño y Maquetación</h2>
+        <p>Herramientas y lenguajes para construir interfaces visuales y documentos</p>
+      </div>
+    </div>
+
+    <div class="lang-grid">
+
+      <!-- SASS/SCSS -->
+      <div class="lang-card">
+        <div class="lang-img">
+          <svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="130" fill="#1a0d18"/>
+            <rect width="400" height="130" fill="url(#sass-grad)"/>
+            <defs>
+              <linearGradient id="sass-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#cd6799" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#cd6799" stop-opacity="0.04"/>
+              </linearGradient>
+            </defs>
+            <!-- logo Sass: S estilizada -->
+            <circle cx="185" cy="65" r="50" fill="#cd6799" opacity="0.12"/>
+            <circle cx="185" cy="65" r="50" fill="none" stroke="#cd6799" stroke-width="2" opacity="0.4"/>
+            <text x="185" y="82" font-size="54" font-weight="900" fill="#cd6799" text-anchor="middle" font-family="Georgia, serif" opacity="0.85">S</text>
+            <text x="260" y="58" font-size="26" font-weight="900" fill="#cd6799" opacity="0.6" font-family="sans-serif">SASS</text>
+            <text x="260" y="80" font-size="11" fill="rgba(255,255,255,0.25)" font-family="sans-serif">CSS Preprocesado</text>
+          </svg>
+        </div>
+        <div class="lang-body">
+          <div class="lang-meta">
+            <span class="lang-nombre">SASS / SCSS</span>
+            <span class="lang-badge" style="background:#ffeef8;color:#cd6799;">Preprocesador</span>
+          </div>
+          <p class="lang-desc">Extensión de CSS que agrega variables, funciones, mixins y anidamiento. Compila a CSS estándar. Hace el código de estilos mucho más organizado y reutilizable.</p>
+          <div class="lang-code">
+            <div class="lang-code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>estilos.scss</span></div>
+            <pre><span class="cm">// Variables y mixin SCSS</span>
+<span class="nm">$color-primario</span>: <span class="st">#cd6799</span>;
+<span class="nm">$radio</span>: <span class="nm">12px</span>;
+
+<span class="at">@mixin</span> <span class="fn">tarjeta</span>(<span class="nm">$bg</span>: white) {
+  background: <span class="nm">$bg</span>;
+  border-radius: <span class="nm">$radio</span>;
+  padding: <span class="nm">1rem</span>;
+  &:hover { transform: <span class="fn">scale</span>(<span class="nm">1.02</span>); }
+}
+<span class="tx">.card</span> { <span class="at">@include</span> <span class="fn">tarjeta</span>(<span class="st">#fff</span>); }</pre>
+          </div>
+          <div class="lang-tags">
+            <span class="lang-tag">Preprocesador</span><span class="lang-tag">Variables</span><span class="lang-tag">Mixins</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tailwind CSS -->
+      <div class="lang-card">
+        <div class="lang-img">
+          <svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="130" fill="#0f1e2e"/>
+            <rect width="400" height="130" fill="url(#tw-grad)"/>
+            <defs>
+              <linearGradient id="tw-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.04"/>
+              </linearGradient>
+            </defs>
+            <!-- logo Tailwind: molécula/viento -->
+            <path d="M130 65 Q155 35 180 65 Q205 95 230 65" fill="none" stroke="#38bdf8" stroke-width="12" stroke-linecap="round" opacity="0.8"/>
+            <path d="M155 65 Q180 35 205 65 Q230 95 255 65" fill="none" stroke="#06b6d4" stroke-width="12" stroke-linecap="round" opacity="0.5"/>
+            <text x="270" y="60" font-size="18" font-weight="900" fill="#38bdf8" opacity="0.65" font-family="sans-serif">Tailwind</text>
+            <text x="270" y="80" font-size="12" fill="#06b6d4" opacity="0.45" font-family="sans-serif">CSS Framework</text>
+          </svg>
+        </div>
+        <div class="lang-body">
+          <div class="lang-meta">
+            <span class="lang-nombre">Tailwind CSS</span>
+            <span class="lang-badge" style="background:#e0f7ff;color:#0369a1;">Framework</span>
+          </div>
+          <p class="lang-desc">Framework CSS de clases utilitarias. En vez de escribir CSS, aplicas clases directamente en el HTML. Muy popular en React, Vue y proyectos modernos por su velocidad de desarrollo.</p>
+          <div class="lang-code">
+            <div class="lang-code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>card.html</span></div>
+            <pre><span class="cm">&lt;!-- Tarjeta con clases Tailwind --&gt;</span>
+<span class="tx">&lt;div</span> <span class="at">class</span>=<span class="st">"bg-white rounded-xl
+       shadow-md p-6 hover:scale-105
+       transition duration-300"</span><span class="tx">&gt;</span>
+  <span class="tx">&lt;h2</span> <span class="at">class</span>=<span class="st">"text-xl font-bold
+          text-blue-700"</span><span class="tx">&gt;</span>
+    Cultura Digital
+  <span class="tx">&lt;/h2&gt;</span>
+<span class="tx">&lt;/div&gt;</span></pre>
+          </div>
+          <div class="lang-tags">
+            <span class="lang-tag">Utility-first</span><span class="lang-tag">React</span><span class="lang-tag">Moderno</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- XML / SVG -->
+      <div class="lang-card">
+        <div class="lang-img">
+          <svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="130" fill="#0e1a0e"/>
+            <rect width="400" height="130" fill="url(#svg-grad)"/>
+            <defs>
+              <linearGradient id="svg-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff9900" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#ff6600" stop-opacity="0.05"/>
+              </linearGradient>
+            </defs>
+            <!-- ilustración SVG de ejemplo -->
+            <circle cx="145" cy="55" r="30" fill="#ff9900" opacity="0.35"/>
+            <rect x="115" y="70" width="60" height="40" rx="5" fill="#ff6600" opacity="0.3"/>
+            <polygon points="175,40 210,90 140,90" fill="#ffcc00" opacity="0.25"/>
+            <!-- borde de código -->
+            <rect x="95" y="18" width="120" height="100" rx="4" fill="none" stroke="#ff9900" stroke-width="1" stroke-dasharray="4,3" opacity="0.35"/>
+            <text x="240" y="55" font-size="26" font-weight="900" fill="#ff9900" opacity="0.65" font-family="sans-serif">SVG</text>
+            <text x="240" y="75" font-size="11" fill="rgba(255,255,255,0.25)" font-family="sans-serif">Gráficos Vectoriales</text>
+          </svg>
+        </div>
+        <div class="lang-body">
+          <div class="lang-meta">
+            <span class="lang-nombre">SVG / XML</span>
+            <span class="lang-badge" style="background:#fff8e1;color:#c07000;">Vectorial</span>
+          </div>
+          <p class="lang-desc">SVG (Scalable Vector Graphics) es un formato XML para gráficos vectoriales en la web. Se escala sin perder calidad. Perfecto para íconos, ilustraciones e infografías interactivas.</p>
+          <div class="lang-code">
+            <div class="lang-code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>figura.svg</span></div>
+            <pre><span class="cm">&lt;!-- Figura geométrica en SVG --&gt;</span>
+<span class="tx">&lt;svg</span> <span class="at">viewBox</span>=<span class="st">"0 0 100 100"</span>
+     <span class="at">xmlns</span>=<span class="st">"http://www.w3.org/2000/svg"</span><span class="tx">&gt;</span>
+
+  <span class="tx">&lt;circle</span> <span class="at">cx</span>=<span class="st">"50"</span> <span class="at">cy</span>=<span class="st">"50"</span> <span class="at">r</span>=<span class="st">"40"</span>
+    <span class="at">fill</span>=<span class="st">"#ff9900"</span> <span class="at">opacity</span>=<span class="st">"0.8"</span><span class="tx">/&gt;</span>
+
+  <span class="tx">&lt;text</span> <span class="at">x</span>=<span class="st">"50"</span> <span class="at">y</span>=<span class="st">"55"</span>
+    <span class="at">text-anchor</span>=<span class="st">"middle"</span>
+    <span class="at">fill</span>=<span class="st">"white"</span><span class="tx">&gt;</span>Hola<span class="tx">&lt;/text&gt;</span>
+<span class="tx">&lt;/svg&gt;</span></pre>
+          </div>
+          <div class="lang-tags">
+            <span class="lang-tag">Vectorial</span><span class="lang-tag">Web</span><span class="lang-tag">Íconos</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Markdown -->
+      <div class="lang-card">
+        <div class="lang-img">
+          <svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="130" fill="#111827"/>
+            <rect width="400" height="130" fill="url(#md-grad)"/>
+            <defs>
+              <linearGradient id="md-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#6d7cff" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.05"/>
+              </linearGradient>
+            </defs>
+            <!-- logo Markdown: M↓ -->
+            <rect x="95" y="28" width="165" height="82" rx="8" fill="#1e293b" stroke="#6d7cff" stroke-width="1.5" opacity="0.7"/>
+            <text x="115" y="85" font-size="46" font-weight="900" fill="white" font-family="monospace" opacity="0.85">M</text>
+            <!-- flecha hacia abajo -->
+            <line x1="218" y1="55" x2="218" y2="85" stroke="white" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+            <polyline points="205,72 218,88 231,72" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+            <text x="282" y="58" font-size="22" font-weight="900" fill="#6d7cff" opacity="0.6" font-family="sans-serif">Markdown</text>
+            <text x="282" y="78" font-size="11" fill="rgba(255,255,255,0.25)" font-family="sans-serif">Documentación</text>
+          </svg>
+        </div>
+        <div class="lang-body">
+          <div class="lang-meta">
+            <span class="lang-nombre">Markdown</span>
+            <span class="lang-badge" style="background:#eeeeff;color:#4f46e5;">Documentación</span>
+          </div>
+          <p class="lang-desc">Lenguaje de marcado ligero para dar formato a texto plano. Usado en GitHub, blogs, README y documentación técnica. Se convierte fácilmente a HTML y PDF.</p>
+          <div class="lang-code">
+            <div class="lang-code-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>README.md</span></div>
+            <pre><span class="nm"># Cultura Digital 2</span>
+
+<span class="nm">## Descripción</span>
+Portafolio de actividades del semestre.
+
+<span class="kw">**Alumno:**</span> Jordy Chirino
+<span class="kw">*Especialidad:*</span> Inteligencia Artificial
+
+<span class="st">- [x]</span> Tarea 01: Tim Berners-Lee
+<span class="st">- [x]</span> Tarea 02: Lenguajes
+<span class="st">- [ ]</span> Tarea 03: Pendiente
+
+<span class="at">> "El código es poesía"</span></pre>
+          </div>
+          <div class="lang-tags">
+            <span class="lang-tag">Documentación</span><span class="lang-tag">GitHub</span><span class="lang-tag">Blogs</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /lang-grid diseño -->
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-row">
+    <strong>Centro de Bachillerato Tecnológico Industrial y de Servicios 144</strong>
+  </div>
+  <div class="footer-row">
+    Especialidad: <strong>Inteligencia Artificial</strong>
+    <span class="divider">|</span>
+    Alumno: <strong>Jordy Chirino Balcazar</strong>
+  </div>
+  <div class="footer-row" style="margin-top:0.6rem; font-size:0.72rem; opacity:0.4;">
+    Cultura Digital 2 &mdash; Lenguajes de Diseño y Programación &mdash; &copy; 2025
+  </div>
+</footer>
+
+</body>
+</html>
